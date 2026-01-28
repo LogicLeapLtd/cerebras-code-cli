@@ -7,6 +7,7 @@ import { SplitBorder, EmptyBorder } from "@tui/component/border"
 import type { AssistantMessage, Message, Session } from "@opencode-ai/sdk/v2"
 import { useDirectory } from "../../context/directory"
 import { useKeybind } from "../../context/keybind"
+import { SpeedIndicator } from "@tui/component/speed-indicator"
 
 const Title = (props: { session: Accessor<Session> }) => {
   const { theme } = useTheme()
@@ -91,6 +92,7 @@ const ContextInfo = (props: {
   return (
     <box flexDirection="row" gap={1} flexShrink={0}>
       <CacheIndicator messages={props.messages} />
+      <SpeedIndicator messages={props.messages} />
       <Show when={props.context()}>
         <text fg={theme.textMuted} wrapMode="none" flexShrink={0}>
           • {props.context()}
